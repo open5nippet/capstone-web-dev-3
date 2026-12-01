@@ -10,6 +10,12 @@ The application is live at [CampusCare on Render](https://capstone-web-dev-3.onr
 
 HTML, CSS, vanilla JavaScript, Node.js, Express, MongoDB/Mongoose, JWT, and bcryptjs.
 
+## Team
+
+- **Frontend:** Subham
+- **Backend:** Ayush and Vaibhav
+- **Database & Authentication:** Sarthak
+
 ## Run locally
 
 1. Create the local environment file: `Copy-Item .env.example .env`
