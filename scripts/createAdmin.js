@@ -12,7 +12,13 @@ try {
   await connectDatabase();
   const email = ADMIN_EMAIL.trim().toLowerCase();
   const existing = await User.findOne({ email });
-  if (existing) { existing.role = 'admin'; await existing.save(); console.log('Existing user promoted to admin.'); }
+  if (existing) {
+    existing.name = ADMIN_NAME;
+    existing.password = await bcrypt.hash(ADMIN_PASSWORD, 12);
+    existing.role = 'admin';
+    await existing.save();
+    console.log('Existing user updated and promoted to admin.');
+  }
   else { await User.create({ name: ADMIN_NAME, email, password: await bcrypt.hash(ADMIN_PASSWORD, 12), role: 'admin' }); console.log('Admin account created.'); }
   process.exit(0);
 } catch (error) { console.error(`Could not create admin: ${error.message}`); process.exit(1); }
